@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh &amp; Faded Barbershop | Miami, FL</title>
+  <meta name="description" content="Fresh &amp; Faded Barbershop in Miami, FL. Classic cuts to trendy fades since 2014. Walk-ins welcome daily 9:00 AM - 9:00 PM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #18181d;
+      --gold: #d4af37;
+      --gold-light: #f0d068;
+      --gold-dark: #a6821f;
+      --text-primary: #f5f5f7;
+      --text-secondary: #b5b5c0;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.5);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --radius: 14px;
+      --header-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      padding-bottom: 74px;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+      line-height: 1.18;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .logo-main {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.05em;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #09090b;
+    }
+
+    .header-call-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: rgba(12, 12, 15, 0.98);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 20px;
+      z-index: 99;
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #09090b;
+      border: none;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(18, 18, 22, 0.72);
+      color: var(--text-primary);
+      border: 1.5px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - var(--header-height));
+      display: flex;
+      align-items: center;
+      padding: 72px 0 84px;
+      background-color: #0b0b0e;
+      background-image:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.82) 60%, rgba(9, 9, 11, 0.98) 100%),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 8vw, 4.25rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+      color: #e2e2ea;
+      margin-bottom: 30px;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-item strong {
+      color: var(--gold-light);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 5.5vw, 2.7rem);
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto 0;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .service-info h3 {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .service-info p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .service-price {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-left: 14px;
+      border-left: 1px solid var(--border);
+    }
+
+    .walkin-note {
+      margin-top: 28px;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed var(--border-strong);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .about-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .est-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .est-badge span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .est-badge strong {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Why Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Reviews */
+    .reviews-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .rating-badge-card {
+      width: 100%;
+      max-width: 480px;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), var(--bg-card) 65%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .rating-percent {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(3.4rem, 11vw, 4.6rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .rating-stars {
+      color: var(--gold-light);
+      font-size: 1.45rem;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .rating-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .rating-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 340px;
+    }
+
+    /* Visit Us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .visit-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .info-row h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .info-row p, .info-row a {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .info-row a:hover {
+      color: var(--gold);
+    }
+
+    .visit-actions {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .map-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      min-height: 340px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #060608;
+      border-top: 1px solid var(--border);
+      padding: 46px 0 36px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .footer-details a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-social {
+      margin-bottom: 20px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: #777784;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sticky Mobile Call Bar */
+    .mobile-sticky-call {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      padding: 12px 16px;
+      background: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .mobile-sticky-call .btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Fade-in Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Desktop */
+    @media (min-width: 640px) {
+      .hero-buttons,
+      .visit-actions {
+        flex-direction: row;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .mobile-sticky-call {
+        display: none;
+      }
+
+      .menu-toggle,
+      .mobile-menu {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .header-call-btn {
+        display: inline-flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 48px;
+      }
+
+      .about-media img {
+        height: 440px;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .visit-grid {
+        grid-template-columns: 0.95fr 1.25fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Fresh & Faded Barbershop Home">
+        <span class="logo-main">Fresh &amp; Faded</span>
+        <span class="logo-sub" data-i18n="logo_sub">Barbershop &bull; Miami</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#why-us" data-i18n="nav_why">Why Us</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+          <li><a href="#visit" data-i18n="nav_visit">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+
+        <a href="tel:+13052167095" class="btn btn-gold btn-sm header-call-btn" data-i18n="btn_call">Call Now</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#why-us" data-i18n="nav_why">Why Us</a></li>
+      <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+      <li><a href="#visit" data-i18n="nav_visit">Visit Us</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content fade-in">
+          <div class="hero-badge" data-i18n="hero_badge">Est. 2014 &bull; Open Daily 9AM &ndash; 9PM</div>
+          <h1 data-i18n="hero_title">Classic cuts to <span>trendy fades</span></h1>
+          <p class="hero-sub" data-i18n="hero_sub">Walk-ins welcome in the heart of Miami</p>
+
+          <div class="hero-buttons">
+            <a href="tel:+13052167095" class="btn btn-gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="btn_call">Call Now</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=2605+W+Flagler+St,+Miami,+FL" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="btn_directions">Get Directions</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>&#9733; 90%</strong> <span data-i18n="hero_meta_reviews">Positive Reviews</span>
+            </div>
+            <div class="hero-meta-item">
+              <span data-i18n="hero_meta_walkins">No Appointment Needed</span>
+            </div>
+            <div class="hero-meta-item">
+              <span data-i18n="hero_meta_bilingual">English &amp; Espa&ntilde;ol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-alt">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-eyebrow" data-i18n="services_eyebrow">Menu &amp; Pricing</span>
+          <h2 class="section-title" data-i18n="services_title">Our Services</h2>
+          <p class="section-desc" data-i18n="services_desc">Sharp detail, clean blends, and consistent craftsmanship every time you sit in the chair.</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_classic_title">Classic Haircut</h3>
+              <p data-i18n="srv_classic_desc">Timeless scissor or clipper cut finished with a clean neck shave and styling.</p>
+            </div>
+            <div class="service-price">$30</div>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_fade_title">Skin Fade</h3>
+              <p data-i18n="srv_fade_desc">Seamless zero or razor fade blended to perfection with crisp line-up work.</p>
+            </div>
+            <div class="service-price">$35</div>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_beard_title">Beard Trim</h3>
+              <p data-i18n="srv_beard_desc">Precision beard sculpting, shaping, and razor-sharp cheek and neck lines.</p>
+            </div>
+            <div class="service-price">$20</div>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_combo_title">Haircut + Beard</h3>
+              <p data-i18n="srv_combo_desc">Our signature full grooming package: any haircut paired with a complete beard trim.</p>
+            </div>
+            <div class="service-price">$45</div>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_kids_title">Kids Cut</h3>
+              <p data-i18n="srv_kids_desc">Patient, clean, and stylish cuts for young gentlemen so they leave looking sharp.</p>
+            </div>
+            <div class="service-price">$25</div>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-info">
+              <h3 data-i18n="srv_shave_title">Hot Towel Shave</h3>
+              <p data-i18n="srv_shave_desc">Relaxing hot towel treatment, rich lather, and a smooth traditional straight-razor shave.</p>
+            </div>
+            <div class="service-price">$30</div>
+          </article>
+        </div>
+
+        <div class="walkin-note fade-in" data-i18n="services_walkin_note">
+          Walk-ins are always welcome &mdash; no appointment needed. Open 7 days a week!
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media fade-in">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" alt="Barber crafting a fresh fade at Fresh & Faded Barbershop" loading="lazy" />
+            <div class="est-badge">
+              <span data-i18n="about_est_label">Serving Miami Since</span>
+              <strong>2014</strong>
+            </div>
+          </div>
+
+          <div class="about-text fade-in">
+            <span class="section-eyebrow" data-i18n="about_eyebrow">Our Story</span>
+            <h2 data-i18n="about_title">Miami Craftsmanship Since 2014</h2>
+            <p data-i18n="about_p1">
+              Located right on West Flagler Street, Fresh &amp; Faded Barbershop has been keeping Miami looking sharp for over a decade. We blend traditional barbershop hospitality with modern precision.
+            </p>
+            <p data-i18n="about_p2">
+              Whether you want a timeless gentleman's cut, a crisp skin fade, or a relaxing hot towel shave, our experienced bilingual barbers deliver consistent, clean results from classic to contemporary styles.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-box">
+                <strong>2014</strong>
+                <span data-i18n="stat_established">Established in Miami</span>
+              </div>
+              <div class="stat-box">
+                <strong data-i18n="stat_days_num">7 Days</strong>
+                <span data-i18n="stat_days_label">9:00 AM &ndash; 9:00 PM Daily</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why-us" class="section-alt">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-eyebrow" data-i18n="why_eyebrow">The Experience</span>
+          <h2 class="section-title" data-i18n="why_title">Why Choose Fresh &amp; Faded</h2>
+          <p class="section-desc" data-i18n="why_desc">Built around convenience, comfort, and premium grooming for every client who walks through our doors.</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat_walkins_title">Walk-ins Welcome</h3>
+              <p data-i18n="feat_walkins_desc">No appointment needed. Stop by any day of the week from 9 AM to 9 PM.</p>
+            </div>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat_pay_title">Apple Pay &amp; Contactless</h3>
+              <p data-i18n="feat_pay_desc">Fast, easy checkout with Apple Pay and contactless card payments accepted.</p>
+            </div>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat_parking_title">Free Parking</h3>
+              <p data-i18n="feat_parking_desc">Hassle-free complimentary parking available right at our Flagler St location.</p>
+            </div>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat_wifi_title">Free Wi-Fi</h3>
+              <p data-i18n="feat_wifi_desc">Stay connected while you relax in our lounge with complimentary high-speed Wi-Fi.</p>
+            </div>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat_spanish_title">Se habla espa&ntilde;ol</h3>
+              <p data-i18n="feat_spanish_desc">Friendly bilingual barbers fluent in both English and Spanish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-eyebrow" data-i18n="reviews_eyebrow">Client Trust</span>
+          <h2 class="section-title" data-i18n="reviews_title">Trusted by Miami Locals</h2>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="reviews-wrapper">
+          <div class="rating-badge-card fade-in">
+            <div class="rating-percent">90%</div>
+            <div class="rating-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="rating-label" data-i18n="reviews_badge_title">Positive Reviews</div>
+            <p class="rating-sub" data-i18n="reviews_badge_desc">Consistently recommended for crisp fades, great vibes, and reliable service since 2014.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us -->
+    <section id="visit" class="section-alt">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-eyebrow" data-i18n="visit_eyebrow">Location &amp; Hours</span>
+          <h2 class="section-title" data-i18n="visit_title">Visit Us Today</h2>
+          <p class="section-desc" data-i18n="visit_desc">Stop by anytime &mdash; walk-ins welcome every single day.</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-info fade-in">
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="visit_address_label">Address</h3>
+                  <p>2605 W Flagler St, Miami, FL</p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="visit_hours_label">Hours</h3>
+                  <p data-i18n="visit_hours_value">Open Daily: 9:00 AM &ndash; 9:00 PM</p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <h3 data-i18n="visit_phone_label">Phone</h3>
+                  <a href="tel:+13052167095">+1 305-216-7095</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="visit-actions">
+              <a href="tel:+13052167095" class="btn btn-gold" data-i18n="btn_call">Call Now</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=2605+W+Flagler+St,+Miami,+FL" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btn_directions">Get Directions</a>
+              <a href="https://instagram.com/freshandfadedbarbershop" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span data-i18n="btn_instagram">Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame fade-in">
+            <iframe
+              title="Fresh & Faded Barbershop Map"
+              src="https://maps.google.com/maps?q=2605%20W%20Flagler%20St,%20Miami,%20FL&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Fresh &amp; Faded Barbershop</div>
+      <div class="footer-details">
+        <span>2605 W Flagler St, Miami, FL</span>
+        <a href="tel:+13052167095">+1 305-216-7095</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://instagram.com/freshandfadedbarbershop" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span data-i18n="btn_instagram">Instagram</span>
+        </a>
+      </div>
+      <p class="footer-copy" data-i18n="footer_copy">&copy; 2014&ndash;2026 Fresh &amp; Faded Barbershop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Call Now Button (Mobile) -->
+  <div class="mobile-sticky-call">
+    <a href="tel:+13052167095" class="btn btn-gold">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="sticky_call">Call Now &bull; (305) 216-7095</span>
+    </a>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        logo_sub: 'Barbershop • Miami',
+        nav_services: 'Services',
+        nav_about: 'About',
+        nav_why: 'Why Us',
+        nav_reviews: 'Reviews',
+        nav_visit: 'Visit Us',
+        btn_call: 'Call Now',
+        btn_directions: 'Get Directions',
+        btn_instagram: 'Instagram',
+        hero_badge: 'Est. 2014 • Open Daily 9AM – 9PM',
+        hero_title: 'Classic cuts to <span>trendy fades</span>',
+        hero_sub: 'Walk-ins welcome in the heart of Miami',
+        hero_meta_reviews: 'Positive Reviews',
+        hero_meta_walkins: 'No Appointment Needed',
+        hero_meta_bilingual: 'English & Español',
+        services_eyebrow: 'Menu & Pricing',
+        services_title: 'Our Services',
+        services_desc: 'Sharp detail, clean blends, and consistent craftsmanship every time you sit in the chair.',
+        srv_classic_title: 'Classic Haircut',
+        srv_classic_desc: 'Timeless scissor or clipper cut finished with a clean neck shave and styling.',
+        srv_fade_title: 'Skin Fade',
+        srv_fade_desc: 'Seamless zero or razor fade blended to perfection with crisp line-up work.',
+        srv_beard_title: 'Beard Trim',
+        srv_beard_desc: 'Precision beard sculpting, shaping, and razor-sharp cheek and neck lines.',
+        srv_combo_title: 'Haircut + Beard',
+        srv_combo_desc: 'Our signature full grooming package: any haircut paired with a complete beard trim.',
+        srv_kids_title: 'Kids Cut',
+        srv_kids_desc: 'Patient, clean, and stylish cuts for young gentlemen so they leave looking sharp.',
+        srv_shave_title: 'Hot Towel Shave',
+        srv_shave_desc: 'Relaxing hot towel treatment, rich lather, and a smooth traditional straight-razor shave.',
+        services_walkin_note: 'Walk-ins are always welcome — no appointment needed. Open 7 days a week!',
+        about_est_label: 'Serving Miami Since',
+        about_eyebrow: 'Our Story',
+        about_title: 'Miami Craftsmanship Since 2014',
+        about_p1: 'Located right on West Flagler Street, Fresh & Faded Barbershop has been keeping Miami looking sharp for over a decade. We blend traditional barbershop hospitality with modern precision.',
+        about_p2: "Whether you want a timeless gentleman's cut, a crisp skin fade, or a relaxing hot towel shave, our experienced bilingual barbers deliver consistent, clean results from classic to contemporary styles.",
+        stat_established: 'Established in Miami',
+        stat_days_num: '7 Days',
+        stat_days_label: '9:00 AM – 9:00 PM Daily',
+        why_eyebrow: 'The Experience',
+        why_title: 'Why Choose Fresh & Faded',
+        why_desc: 'Built around convenience, comfort, and premium grooming for every client who walks through our doors.',
+        feat_walkins_title: 'Walk-ins Welcome',
+        feat_walkins_desc: 'No appointment needed. Stop by any day of the week from 9 AM to 9 PM.',
+        feat_pay_title: 'Apple Pay & Contactless',
+        feat_pay_desc: 'Fast, easy checkout with Apple Pay and contactless card payments accepted.',
+        feat_parking_title: 'Free Parking',
+        feat_parking_desc: 'Hassle-free complimentary parking available right at our Flagler St location.',
+        feat_wifi_title: 'Free Wi-Fi',
+        feat_wifi_desc: 'Stay connected while you relax in our lounge with complimentary high-speed Wi-Fi.',
+        feat_spanish_title: 'Se habla español',
+        feat_spanish_desc: 'Friendly bilingual barbers fluent in both English and Spanish.',
+        reviews_eyebrow: 'Client Trust',
+        reviews_title: 'Trusted by Miami Locals',
+        reviews_badge_title: 'Positive Reviews',
+        reviews_badge_desc: 'Consistently recommended for crisp fades, great vibes, and reliable service since 2014.',
+        visit_eyebrow: 'Location & Hours',
+        visit_title: 'Visit Us Today',
+        visit_desc: 'Stop by anytime — walk-ins welcome every single day.',
+        visit_address_label: 'Address',
+        visit_hours_label: 'Hours',
+        visit_hours_value: 'Open Daily: 9:00 AM – 9:00 PM',
+        visit_phone_label: 'Phone',
+        footer_copy: '© 2014–2026 Fresh & Faded Barbershop. All rights reserved.',
+        sticky_call: 'Call Now • (305) 216-7095'
+      },
+      es: {
+        logo_sub: 'Barbería • Miami',
+        nav_services: 'Servicios',
+        nav_about: 'Nosotros',
+        nav_why: 'Por Qué Elegirnos',
+        nav_reviews: 'Reseñas',
+        nav_visit: 'Visítanos',
+        btn_call: 'Llamar Ahora',
+        btn_directions: 'Cómo Llegar',
+        btn_instagram: 'Instagram',
+        hero_badge: 'Desde 2014 • Abierto Diario 9AM – 9PM',
+        hero_title: 'Cortes clásicos y <span>fades modernos</span>',
+        hero_sub: 'Sin cita previa en el corazón de Miami',
+        hero_meta_reviews: 'Reseñas Positivas',
+        hero_meta_walkins: 'Sin Cita Previa',
+        hero_meta_bilingual: 'Inglés y Español',
+        services_eyebrow: 'Menú y Precios',
+        services_title: 'Nuestros Servicios',
+        services_desc: 'Detalles precisos, degradados limpios y calidad constante cada vez que te sientas en la silla.',
+        srv_classic_title: 'Corte Clásico',
+        srv_classic_desc: 'Corte tradicional a tijera o máquina con acabado limpio a navaja y peinado.',
+        srv_fade_title: 'Skin Fade',
+        srv_fade_desc: 'Degradado perfecto al ras con contornos definidos y terminación impecable.',
+        srv_beard_title: 'Arreglo de Barba',
+        srv_beard_desc: 'Perfilado y diseño de barba con líneas precisas a navaja en mejillas y cuello.',
+        srv_combo_title: 'Corte + Barba',
+        srv_combo_desc: 'Nuestro paquete completo: cualquier corte de cabello combinado con arreglo total de barba.',
+        srv_kids_title: 'Corte para Niños',
+        srv_kids_desc: 'Cortes limpios, modernos y con paciencia para que los más jóvenes luzcan impecables.',
+        srv_shave_title: 'Afeitado con Toalla Caliente',
+        srv_shave_desc: 'Tratamiento relajante con toalla caliente, espuma abundante y afeitado clásico a navaja.',
+        services_walkin_note: 'Siempre bienvenidos sin cita previa. ¡Abierto los 7 días de la semana!',
+        about_est_label: 'Sirviendo a Miami Desde',
+        about_eyebrow: 'Nuestra Historia',
+        about_title: 'Barbería en Miami Desde 2014',
+        about_p1: 'Ubicados en West Flagler Street, en Fresh & Faded Barbershop mantenemos a Miami con el mejor estilo por más de una década. Combinamos la hospitalidad clásica de barbería con precisión moderna.',
+        about_p2: 'Ya sea que busques un corte clásico de caballero, un skin fade impecable o un afeitado relajante con toalla caliente, nuestros barberos bilingües dominan desde estilos clásicos hasta contemporáneos.',
+        stat_established: 'Establecidos en Miami',
+        stat_days_num: '7 Días',
+        stat_days_label: '9:00 AM – 9:00 PM Diario',
+        why_eyebrow: 'La Experiencia',
+        why_title: 'Por Qué Elegir Fresh & Faded',
+        why_desc: 'Pensado para tu comodidad, rapidez y el mejor cuidado personal cada vez que nos visitas.',
+        feat_walkins_title: 'Sin Cita Previa',
+        feat_walkins_desc: 'No necesitas cita. Pasa cualquier día de la semana de 9:00 AM a 9:00 PM.',
+        feat_pay_title: 'Apple Pay y Pago Sin Contacto',
+        feat_pay_desc: 'Pago rápido y seguro con Apple Pay y tarjetas contactless.',
+        feat_parking_title: 'Estacionamiento Gratis',
+        feat_parking_desc: 'Estacionamiento gratuito y cómodo disponible en nuestra ubicación de Flagler St.',
+        feat_wifi_title: 'Wi-Fi Gratis',
+        feat_wifi_desc: 'Mantente conectado mientras te relajas con nuestro Wi-Fi gratuito de alta velocidad.',
+        feat_spanish_title: 'Se habla español',
+        feat_spanish_desc: 'Barberos amables y bilingües que te atienden en inglés y español.',
+        reviews_eyebrow: 'Confianza Local',
+        reviews_title: 'Recomendados en Miami',
+        reviews_badge_title: 'Reseñas Positivas',
+        reviews_badge_desc: 'Recomendados por nuestros fades limpios, excelente ambiente y servicio confiable desde 2014.',
+        visit_eyebrow: 'Ubicación y Horario',
+        visit_title: 'Visítanos Hoy',
+        visit_desc: 'Pasa cuando quieras — atendemos sin cita todos los días.',
+        visit_address_label: 'Dirección',
+        visit_hours_label: 'Horario',
+        visit_hours_value: 'Abierto Diario: 9:00 AM – 9:00 PM',
+        visit_phone_label: 'Teléfono',
+        footer_copy: '© 2014–2026 Fresh & Faded Barbershop. Todos los derechos reservados.',
+        sticky_call: 'Llamar Ahora • (305) 216-7095'
+      }
+    };
+
+    // Language toggle logic
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const i18nElements = document.querySelectorAll('[data-i18n]');
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+
+      i18nElements.forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'hero_title') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      langButtons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll fade-in animations
+    const fadeEls = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      fadeEls.forEach((el) => observer.observe(el));
+    } else {
+      fadeEls.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
